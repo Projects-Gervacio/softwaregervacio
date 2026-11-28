@@ -1,282 +1,516 @@
 <!DOCTYPE html>
-<html lang="es">
-   <head>
-      <meta charset="UTF-8">
-      <meta name="viewport" content="width=device-width, initial-scale=1.0">
-      <title>Pentesting Web & Software | Hack Mark</title>
-      <link rel="icon" type="image/png" href="assets/img/favicon2.png">
-      <meta name="description" content="Desarrollo web y pruebas de seguridad en aplicaciones web en Morelia. Detectamos vulnerabilidades y protegemos tu negocio.">
-      <link rel="stylesheet" href="css/styles.css">
-      <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
-   </head>
-   <body>
-      <header class="header">
-      <div class="container nav-bar">
+<html lang="es-MX">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HackMark | Pentesting Web y Desarrollo Web en Morelia</title>
+  <meta name="description" content="Pruebas de penetración (pentesting) a aplicaciones web basadas en OWASP Top 10 y creación de páginas web y landing pages profesionales en Morelia, Michoacán.">
+  <meta name="theme-color" content="#05070d">
+  <link rel="canonical" href="https://projects-gervacio.github.io/softwaregervacio/">
+  <link rel="icon" type="image/png" href="assets/img/favicon2.png">
 
-        <img src="assets/img/logo_new3.png" class="logo">
+  <!-- Open Graph / redes sociales -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_MX">
+  <meta property="og:site_name" content="HackMark">
+  <meta property="og:title" content="HackMark | Pentesting Web y Desarrollo Web">
+  <meta property="og:description" content="Detectamos vulnerabilidades antes que los atacantes y creamos sitios web que convierten visitas en clientes.">
+  <meta property="og:url" content="https://projects-gervacio.github.io/softwaregervacio/">
+  <meta property="og:image" content="https://projects-gervacio.github.io/softwaregervacio/assets/img/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
 
-        <!-- BOTÓN HAMBURGUESA -->
-        <div class="menu-toggle" id="menu-toggle">
-          ☰
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <script>document.documentElement.classList.add("js");</script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    "name": "HackMark",
+    "description": "Pentesting web y desarrollo de páginas web y landing pages.",
+    "url": "https://projects-gervacio.github.io/softwaregervacio/",
+    "logo": "https://projects-gervacio.github.io/softwaregervacio/assets/img/logo_new3.png",
+    "telephone": "+52 55 7998 5995",
+    "email": "ingmarcosgervacio@gmail.com",
+    "areaServed": { "@type": "City", "name": "Morelia" },
+    "address": { "@type": "PostalAddress", "addressLocality": "Morelia", "addressRegion": "Michoacán", "addressCountry": "MX" }
+  }
+  </script>
+</head>
+<body>
+
+  <!-- Sprite de iconos -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="i-bug" viewBox="0 0 24 24"><path d="M9 7.13v-1a3 3 0 1 1 6 0v1"/><path d="M12 20c-3.3 0-6-2.7-6-6v-3a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v3c0 3.3-2.7 6-6 6z"/><path d="M12 20v-9M6.5 9C4.6 8.8 3 7.1 3 5M6 13H2M3 21c0-2.1 1.7-3.9 3.8-4M21 5c0 2.1-1.6 3.8-3.5 4M22 13h-4M17.2 17c2.1.1 3.8 1.9 3.8 4"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/></symbol>
+    <symbol id="i-layout" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></symbol>
+    <symbol id="i-rocket" viewBox="0 0 24 24"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/></symbol>
+    <symbol id="i-trend" viewBox="0 0 24 24"><path d="m22 7-8.5 8.5-5-5L2 17"/><path d="M16 7h6v6"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+    <symbol id="i-terminal" viewBox="0 0 24 24"><path d="m4 17 6-6-6-6M12 19h8"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></symbol>
+    <symbol id="i-code" viewBox="0 0 24 24"><path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/></symbol>
+    <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></symbol>
+    <symbol id="i-clipboard" viewBox="0 0 24 24"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 15-6.7L21 8M21 3v5h-5M21 12a9 9 0 0 1-15 6.7L3 16M3 21v-5h5"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+    <symbol id="i-award" viewBox="0 0 24 24"><circle cx="12" cy="8" r="6"/><path d="M15.48 12.89 17 22l-5-3-5 3 1.52-9.11"/></symbol>
+    <symbol id="i-facebook" viewBox="0 0 24 24"><path d="M22 12a10 10 0 1 0-11.63 9.87v-6.99H7.9v-2.88h2.47V9.41c0-2.44 1.45-3.79 3.67-3.79 1.06 0 2.17.19 2.17.19v2.39h-1.22c-1.2 0-1.58.75-1.58 1.52v1.83h2.69l-.43 2.88h-2.26v6.99A10 10 0 0 0 22 12z"/></symbol>
+    <symbol id="i-instagram" viewBox="0 0 24 24"><path d="M7.75 2h8.5A5.75 5.75 0 0 1 22 7.75v8.5A5.75 5.75 0 0 1 16.25 22h-8.5A5.75 5.75 0 0 1 2 16.25v-8.5A5.75 5.75 0 0 1 7.75 2zm0 2A3.75 3.75 0 0 0 4 7.75v8.5A3.75 3.75 0 0 0 7.75 20h8.5A3.75 3.75 0 0 0 20 16.25v-8.5A3.75 3.75 0 0 0 16.25 4h-8.5zm9.25 1.5a1 1 0 1 1 0 2 1 1 0 0 1 0-2zM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"/></symbol>
+  </svg>
+
+  <a class="skip-link" href="#main">Saltar al contenido</a>
+
+  <canvas id="bg-net" aria-hidden="true"></canvas>
+  <div class="bg-grid" aria-hidden="true"></div>
+
+  <!-- ============ HEADER ============ -->
+  <header class="header" id="header">
+    <div class="container header__inner">
+      <a href="#inicio" class="brand" aria-label="HackMark, ir al inicio">
+        <img src="assets/img/logo_new3.png" alt="HackMark" width="160" height="42">
+      </a>
+
+      <nav class="nav" id="nav" aria-label="Principal">
+        <a href="#servicios">Servicios</a>
+        <a href="#proceso">Proceso</a>
+        <a href="#planes">Planes</a>
+        <a href="#sobre-mi">Sobre mí</a>
+        <a href="#contacto">Contacto</a>
+        <a href="#contacto" class="btn btn--sm btn--primary nav__cta">Cotizar</a>
+      </nav>
+
+      <button class="menu-toggle" id="menu-toggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- ============ HERO ============ -->
+    <section class="hero" id="inicio">
+      <div class="container hero__inner">
+        <div class="hero__copy reveal">
+          <span class="eyebrow"><span class="dot"></span> Pentesting · Desarrollo Web · Morelia</span>
+          <h1>Protege y haz crecer tu negocio <span class="grad">en la web</span></h1>
+          <p class="lead">Encuentro las vulnerabilidades de tu aplicación antes que los atacantes y construyo sitios web rápidos, seguros y diseñados para convertir visitas en clientes.</p>
+
+          <div class="hero__actions">
+            <a href="#planes" class="btn btn--primary" data-tab-target="pentest">
+              <svg class="i"><use href="#i-shield"/></svg> Solicitar pentest
+            </a>
+            <a href="#planes" class="btn btn--ghost" data-tab-target="web">
+              <svg class="i"><use href="#i-code"/></svg> Crear mi página web
+            </a>
+          </div>
+
+          <ul class="hero__trust">
+            <li><svg class="i"><use href="#i-check"/></svg> Basado en OWASP Top 10</li>
+            <li><svg class="i"><use href="#i-check"/></svg> Validación manual, no solo escáneres</li>
+            <li><svg class="i"><use href="#i-check"/></svg> Reporte con evidencias y solución</li>
+          </ul>
         </div>
 
-        <!-- MENÚ -->
-        <nav id="nav">
-          <a href="#inicio">Inicio</a>
-          <a href="#servicios">Servicios</a>
-          <a href="#planes">Planes</a>
-          <a href="#contacto">Contacto</a>
-        </nav>
-
+        <div class="terminal reveal" aria-label="Ejemplo de análisis de seguridad" role="img">
+          <div class="terminal__bar">
+            <span></span><span></span><span></span>
+            <p>hackmark@kali: ~</p>
+          </div>
+          <pre class="terminal__body" id="terminal" aria-hidden="true"></pre>
+        </div>
       </div>
-    </header>
-      <section class="hero" id="inicio">
-         <div id="particles"></div>
-         <div class="overlay"></div>
-         <div class="hero-bg"></div>
-         <div class="container hero-content">
-            <h1 class="hero-title">
-              <span>
-              Pentesting & Desarrollo Web
-              </span>
-              
-            </h1>
-            <p class="hero-subtitle">
-              Realizamos Pruebas de Seguridad a Aplicaciones Web y Creación de Sitios Web para tu Negocio. 
-            </p>
-            <a href="#contacto" class="btn hero-btn">
-            Cotizar Proyecto
-            </a>
-         </div>
-         </div>
-      </section>
-      
-      <!-- PENTESTING WEB -->
-      <section id="servicios" class="section">
-         <div class="container">
-            <h2>Pruebas en Aplicaciones Web</h2>
-            <div class="grid">
-               <div class="card">
-                  <h3>Detección de Vulnerabilidades</h3>
-                  <p>Identificación de fallos de seguridad como; XSS, SQL Injection y más.</p>
-               </div>
-               <div class="card">
-                  <h3>Pruebas OWASP</h3>
-                  <p>Evaluación basada en OWASP Top 10.</p>
-                  <p>OWASP Top 10 2021 & 2025</p>
-               </div>
-               <div class="card">
-                  <h3>Auditoría de Seguridad</h3>
-                  <p>Revisión parcial o completa de tu aplicación web.</p>
-               </div>
-               <div class="card">
-                  <h3>Reporte Profesional</h3>
-                  <p>Entrega de evidencias de vulnerabilidades identificadas y solución detallada.</p>
-               </div>
+
+      <a href="#servicios" class="scroll-hint" aria-label="Ir a servicios"><span></span></a>
+    </section>
+
+    <!-- ============ SERVICIOS ============ -->
+    <section class="section" id="servicios">
+      <div class="container">
+        <header class="section__head reveal">
+          <span class="kicker">// servicios</span>
+          <h2>Seguridad ofensiva y desarrollo web, <span class="grad">en un solo lugar</span></h2>
+          <p>Dos especialidades que se complementan: un sitio bien construido desde el inicio y probado como lo haría un atacante real.</p>
+        </header>
+
+        <div class="services">
+          <article class="service-block service-block--sec reveal">
+            <div class="service-block__head">
+              <span class="badge badge--green"><svg class="i"><use href="#i-shield"/></svg> Pentesting web</span>
+              <h3>Pruebas de seguridad a aplicaciones web</h3>
             </div>
-         </div>
-      </section>
-
-      <!-- SERVICIOS WEB -->
-      <section id="servicios" class="section">
-         <div class="container">
-            <h2>Servicios de Desarrollo Web</h2>
-            <div class="grid">
-               <div class="card">
-                  <h3>Diseño Web Profesional</h3>
-                  <p>Creación de páginas modernas y optimizadas.</p>
-               </div>
-               <div class="card">
-                  <h3>Landing Pages</h3>
-                  <p>Diseñadas para convertir visitantes en clientes.</p>
-               </div>
-               <div class="card">
-                  <h3>SEO</h3>
-                  <p>Posicionamiento en Google.</p>
-               </div>
-               <div class="card">
-                  <h3>Seguridad Web</h3>
-                  <p>Protección básica contra ataques.</p>
-               </div>
+            <div class="cards">
+              <div class="card">
+                <div class="card__icon"><svg class="i"><use href="#i-bug"/></svg></div>
+                <h4>Detección de vulnerabilidades</h4>
+                <p>Identificación de fallos como XSS, SQL Injection, IDOR, CSRF y errores de configuración.</p>
+              </div>
+              <div class="card">
+                <div class="card__icon"><svg class="i"><use href="#i-target"/></svg></div>
+                <h4>Pruebas OWASP Top 10</h4>
+                <p>Evaluación basada en las categorías de riesgo más críticas de OWASP Top 10.</p>
+              </div>
+              <div class="card">
+                <div class="card__icon"><svg class="i"><use href="#i-search"/></svg></div>
+                <h4>Auditoría de seguridad</h4>
+                <p>Revisión parcial o completa de tu aplicación, APIs, paneles y sistemas con login.</p>
+              </div>
+              <div class="card">
+                <div class="card__icon"><svg class="i"><use href="#i-file"/></svg></div>
+                <h4>Reporte profesional</h4>
+                <p>Evidencias de cada vulnerabilidad, nivel de riesgo y una solución detallada para tu equipo.</p>
+              </div>
             </div>
-         </div>
-      </section>
+          </article>
 
-      <!-- PLANES PENTESTING HACK -->
-      <section id="planes" class="section">
-  <div class="container">
-
-    <h2>Planes de Pentesting en Aplicaciones Web</h2>
-    <p style="text-align:center;max-width:700px;margin:auto;margin-bottom:50px;font-size:1.1rem;font-weight:bold;">
-      Detectamos fallos críticos que pueden comprometer tu negocio y/o empresa.
-    </p>
-
-    <div class="grid">
-
-      <!-- PLAN 1 -->
-      <div class="card">
-        <h3>Evaluación Inicial</h3>
-        <p><strong>$4,999 MXN</strong></p>
-
-        <p>✔ Ideal para Empresas Pequeñas y Sitios Web Personalizados</p>
-        <p>✔ Detección de vulnerabilidades comunes</p>
-        <p>✔ Escaneo + validación manual</p>
-        <p>✔ Revisión de configuración básica</p>
-        <p>✔ Reporte con hallazgos y recomendaciones</p><br>
-
-        <a href="#contacto" class="btn">Solicitar Evaluación</a>
-      </div>
-
-      <!-- PLAN 2 -->
-      <div class="card destacado">
-        <h3>Pentesting Web Profesional</h3>
-        <p><strong>$9,999 MXN</strong></p>
-
-        <p>✔ Sistemas con login, paneles y/o APIs</p>
-        <p>✔ Evaluación completa basada en OWASP Top 10</p>
-        <p>✔ Pruebas de autenticación y sesiones</p>
-        <p>✔ Identificación de fallos críticos reales</p>
-        <p>✔ Reporte profesional con evidencias técnicas</p><br>
-
-        <a href="#contacto" class="btn">Solicitar Pentesting</a>
-      </div>
-
-      
-
-      </div>
-
+          <article class="service-block service-block--dev reveal">
+            <div class="service-block__head">
+              <span class="badge badge--cyan"><svg class="i"><use href="#i-code"/></svg> Desarrollo web</span>
+              <h3>Páginas web y landing pages que venden</h3>
+            </div>
+            <div class="cards">
+              <div class="card">
+                <div class="card__icon"><svg class="i"><use href="#i-layout"/></svg></div>
+                <h4>Diseño web profesional</h4>
+                <p>Sitios modernos, rápidos y adaptados a celular, con la identidad de tu marca.</p>
+              </div>
+              <div class="card">
+                <div class="card__icon"><svg class="i"><use href="#i-rocket"/></svg></div>
+                <h4>Landing pages</h4>
+                <p>Páginas enfocadas en una sola meta: convertir visitantes en clientes.</p>
+              </div>
+              <div class="card">
+                <div class="card__icon"><svg class="i"><use href="#i-trend"/></svg></div>
+                <h4>SEO</h4>
+                <p>Estructura y contenido optimizados para aparecer en Google y en búsquedas locales.</p>
+              </div>
+              <div class="card">
+                <div class="card__icon"><svg class="i"><use href="#i-lock"/></svg></div>
+                <h4>Seguridad incluida</h4>
+                <p>HTTPS, cabeceras de seguridad y buenas prácticas desde el primer día.</p>
+              </div>
+            </div>
+          </article>
+        </div>
       </div>
     </section>
 
-
-      <!-- PLANES DEV -->
-      <section id="planes" class="section">
-        <div class="container">
-            <h2>Planes de Diseño Web</h2>
-            <div class="grid">
-              <div class="card">
-                  <h3>Básico</h3>
-                  <p><strong>$2,500 MXN</strong></p>
-                  <p>1 página</p>
-                  <p>Responsive</p>
-                  <p>SEO básico</p>
-              </div>
-              <div class="card destacado">
-                  <h3>Profesional</h3>
-                  <p><strong>$5,000 MXN</strong></p>
-                  <p>Hasta 5 secciones</p>
-                  <p>SEO avanzado</p>
-                  <p>WhatsApp</p>
-                  <p>Seguridad</p>
-              </div>
-              <div class="card">
-                  <h3>Premium</h3>
-                  <p><strong>$8,000 MXN</strong></p>
-                  <p>Diseño personalizado</p>
-                  <p>SEO local</p>
-                  <p>Mantenimiento</p>
-                  <p>Hosting</p>
-              </div>
-            </div>
-        </div>
-      </section>
-
-      <section id="contacto" class="section">
+    <!-- ============ PROCESO ============ -->
+    <section class="section" id="proceso">
       <div class="container">
+        <header class="section__head reveal">
+          <span class="kicker">// proceso</span>
+          <h2>Cómo trabajamos</h2>
+          <p>Un proceso claro, de principio a fin, para que siempre sepas en qué etapa está tu proyecto.</p>
+        </header>
 
-        <h2>Contáctanos</h2>
-
-        <p style="text-align:center;max-width:700px;margin:auto;margin-bottom:50px;font-size:1.1rem;font-weight:bold;">
-          ¿Tu sitio web es realmente seguro? Nosotros te ayudamos identificar la mayor cantidad
-          de vulnerabilidades que puedan existir en tus sistemas. </p><br>
-        <p style="text-align:center;max-width:700px;margin:auto;margin-bottom:50px;font-size:1.1rem;font-weight:bold;">
-          A demás de crear tus páginas totalmente personalizadas para tu marca personal y/o empresa.
-        </p>
-
-        <div class="contact-box">
-
-          <div class="contact-item">
-            
-            <div>
-              <span>📱</span>
-              <strong>WhatsApp</strong>
-              <p>
-                <a href="https://wa.me/527719460337?text=Hola,%20quiero%20cotizar%20pruebas%20de%20seguridad%20para%20mi%20aplicación%20web" target="_blank">
-                  +52 77 1946 0337
-                </a><br><br>
-                <span>📧</span>
-                <strong>Email</strong>
-              <p>ingmarcosgervacio@gmail.com</p>
-              </p>
-            </div>
-          </div>
-
-          
-
+        <div class="tabs reveal" role="tablist" aria-label="Tipo de proceso" data-tabs="proceso">
+          <button role="tab" aria-selected="true" aria-controls="proc-pentest" id="tab-proc-pentest" data-tab="pentest">Pentesting</button>
+          <button role="tab" aria-selected="false" aria-controls="proc-web" id="tab-proc-web" data-tab="web" tabindex="-1">Desarrollo web</button>
         </div>
 
-        <a href="https://wa.me/527719460337?text=Hola,%20quiero%20cotizar%20pruebas%20de%20seguridad%20para%20mi%20aplicación%20web"
-          class="btn contact-btn"
-          target="_blank">
-          Solicitar Cotización
-        </a>
+        <ol class="timeline" id="proc-pentest" role="tabpanel" aria-labelledby="tab-proc-pentest" data-panel="pentest">
+          <li class="step">
+            <span class="step__num">01</span>
+            <div class="step__icon"><svg class="i"><use href="#i-clipboard"/></svg></div>
+            <h3>Alcance y autorización</h3>
+            <p>Definimos qué se prueba y firmamos la autorización por escrito y el acuerdo de confidencialidad.</p>
+          </li>
+          <li class="step">
+            <span class="step__num">02</span>
+            <div class="step__icon"><svg class="i"><use href="#i-terminal"/></svg></div>
+            <h3>Pruebas</h3>
+            <p>Reconocimiento, escaneo y explotación controlada con validación manual de cada hallazgo.</p>
+          </li>
+          <li class="step">
+            <span class="step__num">03</span>
+            <div class="step__icon"><svg class="i"><use href="#i-file"/></svg></div>
+            <h3>Reporte</h3>
+            <p>Entrega de hallazgos con evidencias, nivel de riesgo y recomendaciones de corrección.</p>
+          </li>
+          <li class="step">
+            <span class="step__num">04</span>
+            <div class="step__icon"><svg class="i"><use href="#i-refresh"/></svg></div>
+            <h3>Corrección y seguimiento</h3>
+            <p>Resolvemos dudas con tu equipo y te ayudamos a priorizar qué corregir primero.</p>
+          </li>
+        </ol>
 
+        <ol class="timeline" id="proc-web" role="tabpanel" aria-labelledby="tab-proc-web" data-panel="web" hidden>
+          <li class="step">
+            <span class="step__num">01</span>
+            <div class="step__icon"><svg class="i"><use href="#i-clipboard"/></svg></div>
+            <h3>Brief</h3>
+            <p>Conocemos tu negocio, tus clientes y el objetivo de la página.</p>
+          </li>
+          <li class="step">
+            <span class="step__num">02</span>
+            <div class="step__icon"><svg class="i"><use href="#i-layout"/></svg></div>
+            <h3>Diseño</h3>
+            <p>Propuesta visual con tu identidad de marca, revisada contigo antes de programar.</p>
+          </li>
+          <li class="step">
+            <span class="step__num">03</span>
+            <div class="step__icon"><svg class="i"><use href="#i-code"/></svg></div>
+            <h3>Desarrollo</h3>
+            <p>Construcción responsive, rápida y segura, con botón de WhatsApp y formularios.</p>
+          </li>
+          <li class="step">
+            <span class="step__num">04</span>
+            <div class="step__icon"><svg class="i"><use href="#i-globe"/></svg></div>
+            <h3>Publicación y SEO</h3>
+            <p>Publicamos tu sitio, lo damos de alta en Google y te enseñamos a usarlo.</p>
+          </li>
+        </ol>
       </div>
-      </section>
-      <footer class="footer">
-        <div class="container">
+    </section>
 
-          <div class="footer-inner">
+    <!-- ============ PLANES ============ -->
+    <section class="section" id="planes">
+      <div class="container">
+        <header class="section__head reveal">
+          <span class="kicker">// planes</span>
+          <h2>Planes y precios</h2>
+          <p>Precios de referencia en pesos mexicanos. El costo final depende del alcance de tu proyecto.</p>
+        </header>
 
-            <!-- LOGO -->
-            <a href="#inicio" class="footer-logo">
-              <img src="assets/img/logo_new3.png" alt="HackMark" class="footer-logo-img">
-            </a>
-
-            
-
-            <!-- REDES -->
-            <div class="footer-social">
-
-            <!-- Facebook --> 
-            <a href="https://facebook.com/" target="_blank" aria-label="Facebook"> 
-              <svg viewBox="0 0 24 24"> 
-                <path d="M22 12a10 10 0 1 0-11.63 9.87v-6.99H7.9v-2.88h2.47V9.41c0-2.44 1.45-3.79 3.67-3.79 1.06 0 2.17.19 2.17.19v2.39h-1.22c-1.2 0-1.58.75-1.58 1.52v1.83h2.69l-.43 2.88h-2.26v6.99A10 10 0 0 0 22 12z"/> 
-              </svg>
-             </a>
-            
-
-             <!-- TikTok -->
-              <a href="https://www.tiktok.com/@hackingmorelia" target="_blank" aria-label="TikTok">
-                <svg viewBox="0 0 24 24">
-                  <path d="M12.75 2h2.25c.23 1.73 1.17 3.25 2.55 4.27 1.02.75 2.26 1.23 3.7 1.23v2.34c-1.89 0-3.66-.58-5.14-1.57v6.53c0 3.3-2.7 6-6 6s-6-2.7-6-6 2.7-6 6-6c.36 0 .7.03 1.04.09v2.38a3.66 3.66 0 0 0-1.04-.15c-2.02 0-3.66 1.64-3.66 3.66s1.64 3.66 3.66 3.66 3.66-1.64 3.66-3.66V2z"/>
-                </svg>
-              </a>
-             
-
-              <!-- Instagram -->
-              <a href="https://instagram.com/" target="_blank" aria-label="Instagram">
-                <svg viewBox="0 0 24 24">
-                  <path d="M7.75 2h8.5A5.75 5.75 0 0 1 22 7.75v8.5A5.75 5.75 0 0 1 16.25 22h-8.5A5.75 5.75 0 0 1 2 16.25v-8.5A5.75 5.75 0 0 1 7.75 2zm0 2A3.75 3.75 0 0 0 4 7.75v8.5A3.75 3.75 0 0 0 7.75 20h8.5A3.75 3.75 0 0 0 20 16.25v-8.5A3.75 3.75 0 0 0 16.25 4h-8.5zm9.25 1.5a1 1 0 1 1 0 2 1 1 0 0 1 0-2zM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"/>
-                </svg>
-              </a>
-
-            </div>
-
-          </div>
-
-          <p class="footer-copy">
-            © 2026 HackMark — Pentesting y Desarrollo Web
-          </p>
-
+        <div class="tabs reveal" role="tablist" aria-label="Tipo de plan" data-tabs="planes">
+          <button role="tab" aria-selected="true" aria-controls="plans-pentest" id="tab-plans-pentest" data-tab="pentest">Pentesting</button>
+          <button role="tab" aria-selected="false" aria-controls="plans-web" id="tab-plans-web" data-tab="web" tabindex="-1">Diseño web</button>
         </div>
-      </footer>
 
-      <!-- BOTÓN WHATSAPP -->
-      <a href="https://wa.me/527719460337?text=Hola,%20quiero%20cotizar%20pruebas%20de%20seguridad%20para%20mi%20aplicación%20web" class="whatsapp" target="_blank">
-      💬
+        <!-- Pentesting -->
+        <div class="plans plans--2" id="plans-pentest" role="tabpanel" aria-labelledby="tab-plans-pentest" data-panel="pentest">
+          <article class="plan">
+            <h3>Evaluación Inicial</h3>
+            <p class="plan__desc">Ideal para empresas pequeñas y sitios web personalizados.</p>
+            <p class="plan__price"><span>$4,999</span> MXN</p>
+            <ul class="plan__list">
+              <li><svg class="i"><use href="#i-check"/></svg> Detección de vulnerabilidades comunes</li>
+              <li><svg class="i"><use href="#i-check"/></svg> Escaneo + validación manual</li>
+              <li><svg class="i"><use href="#i-check"/></svg> Revisión de configuración básica</li>
+              <li><svg class="i"><use href="#i-check"/></svg> Reporte con hallazgos y recomendaciones</li>
+            </ul>
+            <a class="btn btn--ghost btn--block" href="https://wa.me/525579985995" target="_blank" rel="noopener" data-wa="Hola, me interesa el plan de pentesting Evaluación Inicial ($4,999 MXN).">Solicitar evaluación</a>
+          </article>
+
+          <article class="plan plan--featured">
+            <span class="plan__tag">Más completo</span>
+            <h3>Pentesting Web Profesional</h3>
+            <p class="plan__desc">Para sistemas con login, paneles de administración y/o APIs.</p>
+            <p class="plan__price"><span>$9,999</span> MXN</p>
+            <ul class="plan__list">
+              <li><svg class="i"><use href="#i-check"/></svg> Evaluación completa basada en OWASP Top 10</li>
+              <li><svg class="i"><use href="#i-check"/></svg> Pruebas de autenticación y manejo de sesiones</li>
+              <li><svg class="i"><use href="#i-check"/></svg> Identificación de fallos críticos reales</li>
+              <li><svg class="i"><use href="#i-check"/></svg> Reporte profesional con evidencias técnicas</li>
+            </ul>
+            <a class="btn btn--primary btn--block" href="https://wa.me/525579985995" target="_blank" rel="noopener" data-wa="Hola, me interesa el plan Pentesting Web Profesional ($9,999 MXN).">Solicitar pentesting</a>
+          </article>
+        </div>
+
+        <!-- Diseño web -->
+        <div class="plans plans--3" id="plans-web" role="tabpanel" aria-labelledby="tab-plans-web" data-panel="web" hidden>
+          <article class="plan plan--cyan">
+            <h3>Básico</h3>
+            <p class="plan__desc">Presencia profesional en una sola página.</p>
+            <p class="plan__price"><span>$3,000</span> MXN</p>
+            <ul class="plan__list">
+              <li><svg class="i"><use href="#i-check"/></svg> 1 página (landing page)</li>
+              <li><svg class="i"><use href="#i-check"/></svg> Diseño responsive</li>
+              <li><svg class="i"><use href="#i-check"/></svg> SEO básico</li>
+            </ul>
+            <a class="btn btn--ghost btn--block" href="https://wa.me/525579985995" target="_blank" rel="noopener" data-wa="Hola, me interesa el plan de diseño web Básico ($3,000 MXN).">Quiero este plan</a>
+          </article>
+
+          <article class="plan plan--cyan plan--featured">
+            <span class="plan__tag">Más solicitado</span>
+            <h3>Profesional</h3>
+            <p class="plan__desc">El sitio completo para tu negocio.</p>
+            <p class="plan__price"><span>$5,000</span> MXN</p>
+            <ul class="plan__list">
+              <li><svg class="i"><use href="#i-check"/></svg> Hasta 5 secciones</li>
+              <li><svg class="i"><use href="#i-check"/></svg> SEO avanzado</li>
+              <li><svg class="i"><use href="#i-check"/></svg> Integración con WhatsApp</li>
+              <li><svg class="i"><use href="#i-check"/></svg> Seguridad web incluida</li>
+            </ul>
+            <a class="btn btn--primary btn--block" href="https://wa.me/525579985995" target="_blank" rel="noopener" data-wa="Hola, me interesa el plan de diseño web Profesional ($5,000 MXN).">Quiero este plan</a>
+          </article>
+
+          <article class="plan plan--cyan">
+            <h3>Premium</h3>
+            <p class="plan__desc">Diseño a la medida y sin preocupaciones.</p>
+            <p class="plan__price"><span>$8,000</span> MXN</p>
+            <ul class="plan__list">
+              <li><svg class="i"><use href="#i-check"/></svg> Diseño 100% personalizado</li>
+              <li><svg class="i"><use href="#i-check"/></svg> SEO local (Google Maps)</li>
+              <li><svg class="i"><use href="#i-check"/></svg> Mantenimiento</li>
+              <li><svg class="i"><use href="#i-check"/></svg> Hosting</li>
+            </ul>
+            <a class="btn btn--ghost btn--block" href="https://wa.me/525579985995" target="_blank" rel="noopener" data-wa="Hola, me interesa el plan de diseño web Premium ($8,000 MXN).">Quiero este plan</a>
+          </article>
+        </div>
+
+        <p class="plans__note reveal">¿Necesitas algo diferente? <a href="#contacto">Pide una cotización a la medida →</a></p>
+      </div>
+    </section>
+
+    <!-- ============ SOBRE MÍ ============ -->
+    <section class="section" id="sobre-mi">
+      <div class="container about">
+        <div class="about__photo reveal">
+          <!-- EDITAR: reemplaza este bloque por tu foto, p. ej.
+               <img src="assets/img/perfil.jpg" alt="Ing. Marcos Gervacio, fundador de HackMark" width="360" height="360"> -->
+          <div class="avatar" aria-hidden="true">
+            <img src="assets/img/favicon2.png" alt="" width="140" height="130">
+          </div>
+          <div class="about__status"><span class="dot"></span> Disponible para nuevos proyectos</div>
+        </div>
+
+        <div class="about__copy reveal">
+          <span class="kicker">// sobre mí</span>
+          <h2>Hola, soy el <span class="grad">Ing. Marcos Gervacio</span></h2>
+          <p>Fundador de HackMark, con 4 años de experiencia como analista de seguridad y certificado como CEH Master por EC-Council. Ayudo a negocios y empresas a encontrar los fallos de seguridad de sus aplicaciones antes de que alguien más lo haga, y creo páginas web que se ven bien, cargan rápido y están protegidas desde el inicio.</p>
+          <p>Como sé cómo piensa un atacante, construyo cada sitio con la seguridad en mente; y como sé desarrollar, mis reportes de pentesting traen soluciones que tu equipo sí puede aplicar.</p>
+
+          <ul class="stats">
+            <li><strong>4</strong><span>años como analista de seguridad</span></li>
+            <li><strong>CEH</strong><span>Master · EC-Council</span></li>
+            <li><strong>OWASP</strong><span>Top 10 como base de cada prueba</span></li>
+          </ul>
+
+          <h3 class="about__sub"><svg class="i"><use href="#i-award"/></svg> Certificaciones</h3>
+          <ul class="chips chips--green">
+            <li>CEH Master</li>
+            <li>CEH Practical</li>
+            <li>CEH (Certified Ethical Hacker)</li>
+          </ul>
+
+          <h3 class="about__sub"><svg class="i"><use href="#i-shield"/></svg> Metodologías y estándares</h3>
+          <ul class="chips">
+            <li>OWASP Top 10</li>
+            <li>OWASP WSTG</li>
+            <li>PTES</li>
+            <li>CVSS</li>
+          </ul>
+
+          <h3 class="about__sub"><svg class="i"><use href="#i-terminal"/></svg> Herramientas</h3>
+          <ul class="chips chips--mono">
+            <li>Kali Linux</li>
+            <li>Burp Suite</li>
+            <li>Nmap</li>
+            <li>OWASP ZAP</li>
+            <li>sqlmap</li>
+            <li>HTML · CSS · JS</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CTA CONFIANZA ============ -->
+    <section class="section section--tight">
+      <div class="container">
+        <div class="cta reveal">
+          <div>
+            <h2>¿Tu sitio web es realmente seguro?</h2>
+            <p>Te ayudo a identificar la mayor cantidad de vulnerabilidades en tus sistemas. Todas las pruebas se realizan solo con tu autorización por escrito y bajo estricta confidencialidad.</p>
+          </div>
+          <a href="#contacto" class="btn btn--primary">Agenda una evaluación <svg class="i"><use href="#i-arrow"/></svg></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CONTACTO ============ -->
+    <section class="section" id="contacto">
+      <div class="container contact">
+        <div class="contact__info reveal">
+          <span class="kicker">// contacto</span>
+          <h2>Hablemos de tu proyecto</h2>
+          <p>Cuéntame qué necesitas y te respondo con una propuesta. Además del pentesting, creo páginas totalmente personalizadas para tu marca personal o empresa.</p>
+
+          <ul class="contact__list">
+            <li>
+              <a href="https://wa.me/525579985995" target="_blank" rel="noopener" data-wa="Hola, quiero cotizar un proyecto con HackMark.">
+                <span class="contact__icon"><svg class="i"><use href="#i-chat"/></svg></span>
+                <span><small>WhatsApp</small>+52 55 7998 5995</span>
+              </a>
+            </li>
+            <li>
+              <a href="mailto:ingmarcosgervacio@gmail.com?subject=Cotizaci%C3%B3n%20HackMark">
+                <span class="contact__icon"><svg class="i"><use href="#i-mail"/></svg></span>
+                <span><small>Correo</small>ingmarcosgervacio@gmail.com</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <form class="form reveal" id="contact-form" novalidate>
+          <div class="form__row">
+            <label for="f-name">Nombre</label>
+            <input id="f-name" name="name" type="text" autocomplete="name" placeholder="¿Cómo te llamas?" required>
+          </div>
+          <div class="form__row">
+            <label for="f-service">Servicio</label>
+            <select id="f-service" name="service" required>
+              <option value="Pentesting web">Pentesting web</option>
+              <option value="Página web">Página web</option>
+              <option value="Landing page">Landing page</option>
+              <option value="Página web + pentesting">Página web + pentesting</option>
+              <option value="Otro">Otro</option>
+            </select>
+          </div>
+          <div class="form__row">
+            <label for="f-msg">Mensaje</label>
+            <textarea id="f-msg" name="message" rows="5" placeholder="Cuéntame sobre tu negocio o tu aplicación…" required></textarea>
+          </div>
+          <p class="form__error" id="form-error" role="alert" hidden>Completa tu nombre y mensaje.</p>
+          <button type="submit" class="btn btn--primary btn--block">
+            <svg class="i"><use href="#i-chat"/></svg> Enviar por WhatsApp
+          </button>
+          <p class="form__hint">Se abrirá WhatsApp con tu mensaje listo para enviar.</p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <a href="#inicio" class="brand" aria-label="HackMark, ir al inicio">
+        <img src="assets/img/logo_new3.png" alt="HackMark" width="140" height="37" loading="lazy">
       </a>
-      <script src="https://cdn.jsdelivr.net/npm/tsparticles@2/tsparticles.bundle.min.js"></script>
-      <script src="js/main.js"></script>
-   </body>
+      <nav class="footer__nav" aria-label="Pie de página">
+        <a href="#servicios">Servicios</a>
+        <a href="#proceso">Proceso</a>
+        <a href="#planes">Planes</a>
+        <a href="#sobre-mi">Sobre mí</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
+      <div class="footer__social">
+        <a href="https://wa.me/525579985995" target="_blank" rel="noopener" aria-label="WhatsApp de HackMark" data-wa="Hola, quiero cotizar un proyecto con HackMark."><svg class="i"><use href="#i-chat"/></svg></a>
+        <!-- EDITAR: descomenta y pon la URL de tu página cuando la tengas
+        <a href="https://facebook.com/TU_PAGINA" target="_blank" rel="noopener" aria-label="Facebook de HackMark"><svg class="i solid"><use href="#i-facebook"/></svg></a>
+        <a href="https://instagram.com/TU_USUARIO" target="_blank" rel="noopener" aria-label="Instagram de HackMark"><svg class="i solid"><use href="#i-instagram"/></svg></a>
+        -->
+        <a href="mailto:ingmarcosgervacio@gmail.com" aria-label="Enviar correo"><svg class="i"><use href="#i-mail"/></svg></a>
+      </div>
+    </div>
+    <p class="footer__copy">© <span id="year">2026</span> HackMark — Pentesting y Desarrollo Web · Morelia, Michoacán</p>
+  </footer>
+
+  <a class="wa-float" href="https://wa.me/525579985995" target="_blank" rel="noopener" aria-label="Escríbeme por WhatsApp" data-wa="Hola, quiero cotizar un proyecto con HackMark.">
+    <svg class="i"><use href="#i-chat"/></svg>
+  </a>
+
+  <script src="js/main.js" defer></script>
+</body>
 </html>
